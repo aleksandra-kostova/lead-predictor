@@ -12,6 +12,10 @@
         prospectRate: $('prospectRate')
     };
 
+    const languageSelect = $('language');
+    const currencySelect = $('currency');
+    const STORAGE_KEY = 'leadPredictor.settings';
+
     const sliderOutputs = {
         leadRate: $('leadRateValue'),
         prospectRate: $('prospectRateValue')
@@ -28,8 +32,12 @@
         };
     }
 
+    function currentDict() {
+        return I18N.get(languageSelect.value);
+    }
+
     function formatNumber(value) {
-        return value.toLocaleString('en-US');
+        return value.toLocaleString(currentDict().locale);
     }
 
     function formatPercent(value) {
@@ -61,13 +69,65 @@
         ['prospects', 'leads', 'customers'].forEach(function (key) {
             updateCard(key, result.totals[key], result.percents[key]);
         });
-        LeadChart.render(chart, result.monthly);
+        LeadChart.render(chart, result.monthly, currentDict());
+        saveSettings();
         return result;
+    }
+
+    function updateCurrency() {
+        const symbol = I18N.symbol(currencySelect.value);
+        document.querySelectorAll('.currency-symbol').forEach(function (node) {
+            node.textContent = symbol;
+        });
+        document.querySelectorAll('.input-wrap input').forEach(function (input) {
+            input.style.paddingLeft = (17 + symbol.length * 9) + 'px';
+        });
+    }
+
+    function saveSettings() {
+        try {
+            const data = { language: languageSelect.value, currency: currencySelect.value };
+            Object.keys(inputs).forEach(function (name) { data[name] = inputs[name].value; });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {
+            // Storage can be disabled (private mode) - the calculator still works.
+        }
+    }
+
+    function loadSettings() {
+        try {
+            const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+            if (!data) {
+                return;
+            }
+            if (data.language) { languageSelect.value = data.language; }
+            if (data.currency) { currencySelect.value = data.currency; }
+            Object.keys(inputs).forEach(function (name) {
+                if (data[name] !== undefined && data[name] !== '') {
+                    inputs[name].value = data[name];
+                }
+            });
+        } catch (e) {
+            // Ignore broken saved data.
+        }
     }
 
     Object.keys(inputs).forEach(function (name) {
         inputs[name].addEventListener('input', update);
     });
 
+    languageSelect.addEventListener('change', function () {
+        I18N.apply(languageSelect.value);
+        update();
+    });
+
+    currencySelect.addEventListener('change', function () {
+        updateCurrency();
+        saveSettings();
+    });
+
+    loadSettings();
+    I18N.apply(languageSelect.value);
+    updateCurrency();
     update();
 })();
