@@ -342,3 +342,70 @@ input[type="range"]:focus-visible::-webkit-slider-thumb {
         grid-template-columns: 1fr;
     }
 }
+
+/* ---------- Chart ---------- */
+.chart-svg {
+    display: block;
+    overflow: visible;
+}
+
+.chart-grid line {
+    stroke: var(--grid);
+    stroke-width: 1;
+}
+
+.chart-tick {
+    stroke: var(--muted);
+}
+
+.chart-label {
+    font-size: 8px;
+    fill: var(--label);
+}
+
+.chart-axis-title {
+    font-size: 8px;
+}
+
+.chart-empty {
+    font-size: 14px;
+    fill: var(--muted);
+}
+
+.bar {
+    transition: width 0.4s ease, opacity 0.2s;
+}
+
+.bar-prospects { fill: var(--bar-prospects); }
+.bar-leads     { fill: var(--bar-leads); }
+.bar-customers { fill: var(--bar-customers); }
+
+.chart-hit {
+    fill: transparent;
+    cursor: pointer;
+}
+
+.chart-row.active .bar {
+    filter: brightness(1.15);
+}
+
+.chart-tooltip {
+    position: absolute;
+    z-index: 5;
+    padding: 4px 7px;
+    font-size: 10px;
+    line-height: 1.35;
+    color: #2a303b;
+    white-space: nowrap;
+    background: rgba(236, 238, 242, 0.95);
+    border: 1px solid #8a919c;
+    border-radius: 2px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.12s;
+}
+
+.chart-tooltip.visible {
+    opacity: 1;
+}

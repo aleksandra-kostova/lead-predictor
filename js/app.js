@@ -51,6 +51,8 @@
         $(key + 'Bar').style.width = Math.min(percent, 100) + '%';
     }
 
+    const chart = $('chart');
+
     function update() {
         updateSlider('leadRate');
         updateSlider('prospectRate');
@@ -59,6 +61,7 @@
         ['prospects', 'leads', 'customers'].forEach(function (key) {
             updateCard(key, result.totals[key], result.percents[key]);
         });
+        LeadChart.render(chart, result.monthly);
         return result;
     }
 
