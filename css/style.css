@@ -409,3 +409,41 @@ input[type="range"]:focus-visible::-webkit-slider-thumb {
 .chart-tooltip.visible {
     opacity: 1;
 }
+
+/* ---------- Light theme ---------- */
+.theme-toggle {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 10;
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+    color: var(--text);
+    background: var(--input);
+    border: 1px solid var(--input-border);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+body.light {
+    --bg: #eef1f5;
+    --panel-border: rgba(0, 0, 0, 0.08);
+    --input: #ffffff;
+    --input-border: #cdd3dc;
+    --text: #1f2633;
+    --muted: #6b7380;
+    --label: #2f3644;
+    --track: #d3d8df;
+    --grid: rgba(0, 0, 0, 0.08);
+    background-image: none;
+}
+
+body.light .panel {
+    background: #ffffff;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+body.light input[type="date"] {
+    color-scheme: light;
+}
